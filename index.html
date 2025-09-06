@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lesson: Residential Foundations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Industrial Neutrals -->
+    <!-- Application Structure Plan: The application is structured as a three-tabbed single-page application (SPA), with each tab corresponding to one of the three lessons in the source report. This structure was chosen over a simple linear scroll to break the content into manageable, focused segments. It allows a student to navigate directly to a specific lesson or review content without excessive scrolling. The user flow is intuitive: select a lesson from the top navigation, then interact with components within that lesson's content area. This design enhances usability by creating a clear, organized, and self-paced learning environment, which is more effective for educational content than a plain text document. -->
+    <!-- Visualization & Content Choices: Report Info: Foundation types (Slab, Crawlspace, Basement) -> Goal: Compare -> Viz/Presentation Method: Interactive cards with simple CSS diagrams -> Interaction: Click buttons to reveal details and visuals -> Justification: Encourages active participation and makes comparison easier than reading a list. | Report Info: Key Vocabulary -> Goal: Inform -> Viz/Presentation Method: Click-to-reveal definitions -> Interaction: Click on a term -> Justification: Creates a clean interface and serves as an interactive glossary. | Report Info: Mock-up instructions -> Goal: Organize/Instruct -> Viz/Presentation Method: A step-by-step guide with icons and an interactive checklist -> Interaction: Read steps, check off materials -> Justification: Improves clarity and makes the project feel more manageable. All visuals are created with styled HTML/CSS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { background-color: #44403c; color: #ffffff; }
+        .tab-inactive { background-color: #d6d3d1; color: #44403c; }
+        .content-hidden { display: none; }
+        .diagram-box { border: 2px solid #a8a29e; background-color: #f5f5f4; }
+        .diagram-ground { background-color: #a16207; }
+        .diagram-foundation { background-color: #78716c; }
+        .diagram-house { border: 3px solid #1c1917; border-bottom: none; }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-800">
+
+    <div id="app" class="max-w-7xl mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-stone-900">Unit: Introduction to Residential Foundations</h1>
+            <p class="mt-2 text-lg text-stone-600">An interactive guide for Construction Technology students.</p>
+        </header>
+
+        <nav class="flex flex-col sm:flex-row justify-center rounded-lg shadow-md mb-8 overflow-hidden">
+            <button id="tab1" class="tab-btn flex-1 p-3 md:p-4 text-sm md:text-base font-semibold transition-colors duration-300 tab-active" onclick="showLesson('lesson1')">
+                <span class="block text-lg">①</span> Lesson 1: The "Why" & "Where"
+            </button>
+            <button id="tab2" class="tab-btn flex-1 p-3 md:p-4 text-sm md:text-base font-semibold transition-colors duration-300 tab-inactive" onclick="showLesson('lesson2')">
+                <span class="block text-lg">②</span> Lesson 2: The Building Blocks
+            </button>
+            <button id="tab3" class="tab-btn flex-1 p-3 md:p-4 text-sm md:text-base font-semibold transition-colors duration-300 tab-inactive" onclick="showLesson('lesson3')">
+                <span class="block text-lg">③</span> Lesson 3: Hands-On Project
+            </button>
+        </nav>
+
+        <main id="content-container">
+            <!-- Lesson 1 Content -->
+            <div id="lesson1" class="lesson-content space-y-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-amber-700">Lesson 1: The "Why" and "Where" of Foundations</h2>
+                    <p class="text-stone-700">This first lesson covers the most fundamental questions about foundations: why a house needs one, and where it must be built to be safe and stable. We will explore its primary functions and the three most common types you'll see in North America.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">Primary Functions of a Foundation</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-stone-50 p-4 rounded-md border border-stone-200">
+                            <h4 class="font-bold text-stone-800">1. Support the Load</h4>
+                            <p class="text-stone-600">The foundation's most critical job is to safely transfer the entire weight (or "load") of the house to the ground. It spreads this weight over a large area so the house doesn't sink or settle unevenly.</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded-md border border-stone-200">
+                            <h4 class="font-bold text-stone-800">2. Anchor the Structure</h4>
+                            <p class="text-stone-600">It firmly anchors the house, resisting movement from wind, floods, and the shifting of the earth. This ensures the structure remains stable through all seasons and weather conditions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-2">Types of Foundations</h3>
+                    <p class="text-stone-600 mb-4">Click each type to learn about its construction, pros, and cons.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button class="flex-1 min-w-[120px] bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold py-2 px-4 rounded-md transition" onclick="showFoundation('slab')">Slab-on-Grade</button>
+                        <button class="flex-1 min-w-[120px] bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold py-2 px-4 rounded-md transition" onclick="showFoundation('crawl')">Crawlspace</button>
+                        <button class="flex-1 min-w-[120px] bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold py-2 px-4 rounded-md transition" onclick="showFoundation('basement')">Full Basement</button>
+                    </div>
+                    <div id="foundation-details-container" class="mt-4">
+                        <div id="slab" class="foundation-detail content-hidden p-4 border-l-4 border-amber-600 bg-stone-50 rounded-r-lg">...</div>
+                        <div id="crawl" class="foundation-detail content-hidden p-4 border-l-4 border-amber-600 bg-stone-50 rounded-r-lg">...</div>
+                        <div id="basement" class="foundation-detail content-hidden p-4 border-l-4 border-amber-600 bg-stone-50 rounded-r-lg">...</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">The Importance of the Frost Line</h3>
+                    <p class="text-stone-700">In climates with cold winters, the ground freezes. As water in the soil freezes, it expands, which can push, or "heave," the ground upwards with incredible force. If a foundation's base (the footing) is in this frozen zone, it can be lifted and cracked, causing major structural damage.</p>
+                    <p class="text-stone-700 mt-2">The <span class="font-bold">frost line</span> is the maximum depth that the ground freezes in winter. To prevent frost heave, building codes require all footings to be placed below this depth, where the soil temperature remains stable year-round.</p>
+                </div>
+            </div>
+
+            <!-- Lesson 2 Content -->
+            <div id="lesson2" class="lesson-content space-y-8 content-hidden">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-amber-700">Lesson 2: Footings and Walls - The Building Blocks</h2>
+                    <p class="text-stone-700">Now that we understand the 'why', this lesson focuses on the 'how'. We'll explore the key components of a foundation system: the footings that form the base and the walls that rise up from them. You'll learn about the materials used and why steel reinforcement is so critical.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">Focus on Footings & Reinforcement</h3>
+                    <p class="text-stone-700 mb-4">Footings are the wide bases at the bottom of the foundation walls, like the feet of the house. They are typically made of poured concrete and contain steel reinforcement bars, known as <span class="font-bold">rebar</span>.</p>
+                    <div class="bg-stone-50 p-4 rounded-md border border-stone-200">
+                        <h4 class="font-bold text-stone-800">Why Rebar? Concrete's Hidden Weakness</h4>
+                        <p class="text-stone-600">Concrete is incredibly strong against compression (squeezing forces), but it's very weak against tension (pulling forces). Rebar provides the necessary <span class="font-bold">tensile strength</span>. When the foundation settles or shifts, the rebar inside the concrete holds it together and prevents it from cracking and failing.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-2">Foundation Wall Construction</h3>
+                    <p class="text-stone-600 mb-4">Foundation walls are built directly on top of the footings. There are two common methods. Click to compare:</p>
+                    <div class="flex gap-2 mb-4">
+                        <button class="flex-1 bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold py-2 px-4 rounded-md transition" onclick="showWall('poured')">Poured Concrete</button>
+                        <button class="flex-1 bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold py-2 px-4 rounded-md transition" onclick="showWall('block')">Concrete Block (CMU)</button>
+                    </div>
+                    <div id="wall-details-container" class="mt-4">
+                        <div id="poured" class="wall-detail content-hidden p-4 border-l-4 border-amber-600 bg-stone-50 rounded-r-lg">
+                            <h4 class="font-bold text-lg mb-2">Poured Concrete Walls</h4>
+                            <p>Temporary walls, called forms, are built on top of the footings. Liquid concrete is then poured into the space between the forms. After the concrete cures (hardens), the forms are removed, leaving a solid, seamless wall that is very strong and water-resistant.</p>
+                        </div>
+                        <div id="block" class="wall-detail content-hidden p-4 border-l-4 border-amber-600 bg-stone-50 rounded-r-lg">
+                            <h4 class="font-bold text-lg mb-2">Concrete Masonry Units (CMU)</h4>
+                            <p>Also known as concrete blocks, this method involves masons stacking large, pre-made blocks on the footing using mortar to join them. The hollow cores of the blocks are often filled with concrete and rebar for added strength. It's a more labor-intensive process compared to pouring.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">Waterproofing and Drainage</h3>
+                    <p class="text-stone-700">To keep a basement or crawlspace dry, the exterior of the foundation walls are coated with a waterproof membrane. Additionally, a special perforated pipe called <span class="font-bold">weeping tile</span> (or a drain tile) is installed around the base of the footing to collect groundwater and direct it away from the foundation.</p>
+                </div>
+            </div>
+
+            <!-- Lesson 3 Content -->
+            <div id="lesson3" class="lesson-content space-y-8 content-hidden">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-amber-700">Lesson 3: Hands-On - Building a Footing Mock-Up</h2>
+                    <p class="text-stone-700">In this lesson, you will apply your knowledge in a practical way by building a small-scale model of a foundation footing. This activity will simulate the key steps of forming, placing reinforcement, and pouring concrete.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4">Materials & Tools Checklist</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label>Plywood/OSB Base (approx. 2'x4')</label></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label>Lumber for forms (1x4s or 2x4s)</label></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label>Saw, measuring tape, pencil</label></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label>Drill/driver and screws</label></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label>Wire mesh or bent wire (for rebar)</label></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label>Mixing bucket/tub and trowel</label></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label>Quick-setting concrete mix and water</label></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 mr-3"><label><strong>Safety glasses and gloves</strong></label></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4">Construction Steps</h3>
+                        <ol class="space-y-4">
+                            <li class="flex">
+                                <span class="bg-stone-800 text-white rounded-full h-8 w-8 text-center leading-8 font-bold mr-4 flex-shrink-0">1</span>
+                                <div><strong class="block">Build the Formwork</strong>Measure and cut your lumber to create a box with INTERIOR dimensions of <strong>18 inches x 3 feet</strong>. Screw it together, then screw it down to the plywood base.</div>
+                            </li>
+                            <li class="flex">
+                                <span class="bg-stone-800 text-white rounded-full h-8 w-8 text-center leading-8 font-bold mr-4 flex-shrink-0">2</span>
+                                <div><strong class="block">Place the "Rebar"</strong>Place your wire mesh inside the form. In a real job, this would be propped up on "chairs" to sit in the middle of the concrete.</div>
+                            </li>
+                            <li class="flex">
+                                <span class="bg-stone-800 text-white rounded-full h-8 w-8 text-center leading-8 font-bold mr-4 flex-shrink-0">3</span>
+                                <div><strong class="block">Mix & Pour Concrete</strong>Slowly add water to your concrete mix until it's like thick oatmeal. Scoop it into the form, ensuring it fills all the corners.</div>
+                            </li>
+                            <li class="flex">
+                                <span class="bg-stone-800 text-white rounded-full h-8 w-8 text-center leading-8 font-bold mr-4 flex-shrink-0">4</span>
+                                <div><strong class="block">Finish & Cure</strong>Smooth the top with a trowel. Tap the form's sides to release air bubbles. Let it cure (harden) for 24-48 hours before removing the forms.</div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+    const foundationData = {
+        slab: {
+            title: 'Slab-on-Grade',
+            content: `A flat concrete slab poured directly onto prepared ground. The edges are often thickened to create an integrated footing. It's the simplest and often cheapest foundation type.`,
+            pros: 'Inexpensive, fast to construct.',
+            cons: 'Difficult to access or repair plumbing/electrical lines underneath; not suitable for sloped lots.',
+            diagram: `<div class="w-full h-32 diagram-box relative flex flex-col justify-end"><div class="w-full h-1/2 diagram-ground"></div><div class="absolute bottom-1/2 left-0 w-full h-4 diagram-foundation"></div><div class="absolute bottom-[calc(50%+1rem)] left-[10%] w-[80%] h-16 diagram-house"></div><div class="absolute top-2 left-2 text-xs font-semibold text-stone-700">Slab-on-Grade</div></div>`
+        },
+        crawl: {
+            title: 'Crawlspace',
+            content: `This type uses short foundation walls built on top of footings. This creates a space under the house that is tall enough to crawl in, providing easy access to plumbing and wiring.`,
+            pros: 'Good access to utilities; elevates house off the ground.',
+            cons: 'Can be prone to moisture and pests if not properly sealed and ventilated.',
+            diagram: `<div class="w-full h-32 diagram-box relative flex flex-col justify-end"><div class="w-full h-1/2 diagram-ground"></div><div class="absolute bottom-[25%] left-0 w-full h-2 diagram-foundation"></div><div class="absolute bottom-[calc(25%+0.5rem)] left-[10%] w-[10%] h-8 diagram-foundation"></div><div class="absolute bottom-[calc(25%+0.5rem)] right-[10%] w-[10%] h-8 diagram-foundation"></div><div class="absolute bottom-[calc(25%+2.5rem)] left-[10%] w-[80%] h-16 diagram-house"></div><div class="absolute top-2 left-2 text-xs font-semibold text-stone-700">Crawlspace</div></div>`
+        },
+        basement: {
+            title: 'Full Basement',
+            content: `Uses full-height foundation walls (typically 8 feet) built on footings that are placed deep in the ground, well below the frost line. This creates a usable lower level to the house.`,
+            pros: 'Provides additional living or storage space; very stable.',
+            cons: 'Most expensive type; requires significant excavation and waterproofing.',
+            diagram: `<div class="w-full h-40 diagram-box relative flex flex-col justify-end"><div class="w-full h-1/2 diagram-ground"></div><div class="absolute bottom-[5%] left-0 w-full h-2 diagram-foundation"></div><div class="absolute bottom-[calc(5%+0.5rem)] left-[10%] w-[10%] h-24 diagram-foundation"></div><div class="absolute bottom-[calc(5%+0.5rem)] right-[10%] w-[10%] h-24 diagram-foundation"></div><div class="absolute bottom-[calc(50%+0.5rem)] left-[10%] w-[80%] h-16 diagram-house"></div><div class="absolute top-2 left-2 text-xs font-semibold text-stone-700">Full Basement</div></div>`
+        }
+    };
+
+    function showLesson(lessonId) {
+        document.querySelectorAll('.lesson-content').forEach(div => {
+            div.classList.add('content-hidden');
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('tab-active');
+            btn.classList.add('tab-inactive');
+        });
+
+        document.getElementById(lessonId).classList.remove('content-hidden');
+        document.getElementById(lessonId.replace('lesson', 'tab')).classList.add('tab-active');
+        document.getElementById(lessonId.replace('lesson', 'tab')).classList.remove('tab-inactive');
+    }
+
+    function showFoundation(type) {
+        document.querySelectorAll('.foundation-detail').forEach(div => {
+            if (div.id !== type) {
+                div.classList.add('content-hidden');
+            }
+        });
+        
+        const detailDiv = document.getElementById(type);
+        const data = foundationData[type];
+        
+        detailDiv.innerHTML = `
+            <h4 class="font-bold text-lg mb-2">${data.title}</h4>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <p class="mb-2">${data.content}</p>
+                    <p class="mb-1"><strong class="text-green-700">Pros:</strong> ${data.pros}</p>
+                    <p><strong class="text-red-700">Cons:</strong> ${data.cons}</p>
+                </div>
+                <div>
+                    ${data.diagram}
+                </div>
+            </div>
+        `;
+        detailDiv.classList.toggle('content-hidden');
+    }
+
+    function showWall(type) {
+         document.querySelectorAll('.wall-detail').forEach(div => {
+            if (div.id !== type) {
+                div.classList.add('content-hidden');
+            }
+        });
+        document.getElementById(type).classList.toggle('content-hidden');
+    }
+    
+    // Initialize first view
+    document.addEventListener('DOMContentLoaded', () => {
+        showLesson('lesson1');
+        showFoundation('slab');
+    });
+</script>
+
+</body>
+</html>
